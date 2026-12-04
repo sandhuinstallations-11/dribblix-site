@@ -1,0 +1,14 @@
+[
+ {
+  "relation": [
+   "delegate_permission/common.handle_all_urls"
+  ],
+  "target": {
+   "namespace": "android_app",
+   "package_name": "com.arshdeep.dribblix",
+   "sha256_cert_fingerprints": [
+    "E8:23:02:1B:7A:18:D2:EE:F5:16:B6:9F:DD:D2:10:89:87:27:4D:A9:A3:28:69:B1:A0:31:F1:58:72:6D:73:E5"
+   ]
+  }
+ }
+]
