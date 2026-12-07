@@ -10,7 +10,7 @@
 var APPLE='https://apps.apple.com/app/id6825646472';
 var PLAY=''; // set to the Google Play link once the app is listed there
 var p=location.pathname.replace(/\/$/,''),ua=navigator.userAgent;
-var page=/^\/((player|tournament|casual|court|team)\/[\w\/-]+|players|tournaments|scorers|referees|courts|leaderboard|academies)$/.test(p);
+var page=/^\/((player|tournament|casual|court|team|academy)\/[\w\/-]+|players|tournaments|scorers|referees|courts|leaderboard|academies)$/.test(p);
 var $=function(i){return document.getElementById(i)};
 if(!page&&p!=='/app'){$('h').textContent='Page not found';$('m').textContent='';$('open').style.display=$('store').style.display='none'}
 else{
