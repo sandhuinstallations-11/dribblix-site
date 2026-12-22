@@ -1,14 +1,15 @@
 [
- {
-  "relation": [
-   "delegate_permission/common.handle_all_urls"
-  ],
-  "target": {
-   "namespace": "android_app",
-   "package_name": "com.arshdeep.dribblix",
-   "sha256_cert_fingerprints": [
-    "E8:23:02:1B:7A:18:D2:EE:F5:16:B6:9F:DD:D2:10:89:87:27:4D:A9:A3:28:69:B1:A0:31:F1:58:72:6D:73:E5"
-   ]
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.arshdeep.dribblix",
+      "sha256_cert_fingerprints": [
+        "E8:23:02:1B:7A:18:D2:EE:F5:16:B6:9F:DD:D2:10:89:87:27:4D:A9:A3:28:69:B1:A0:31:F1:58:72:6D:73:E5",
+        "96:00:AA:7F:08:E8:6D:DF:16:A9:B4:E0:69:38:95:13:A0:4F:3D:CD:29:47:AE:E3:F7:2A:5D:FF:9B:5A:5C:BE"
+      ]
+    }
   }
- }
 ]
