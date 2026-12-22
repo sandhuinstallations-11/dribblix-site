@@ -8,7 +8,7 @@
 // A phone with the app opens these links directly (iOS universal links, Android App Links) and never
 // loads this page. Reaching it means no app, or a browser inside another app: send people to the store.
 var APPLE='https://apps.apple.com/app/id6825646472';
-var PLAY=''; // set to the Google Play link once the app is listed there
+var PLAY='https://play.google.com/store/apps/details?id=com.arshdeep.dribblix'; // testers only until the listing is public
 var p=location.pathname.replace(/\/$/,''),ua=navigator.userAgent;
 var page=/^\/((player|tournament|casual|court|team|academy)\/[\w\/-]+|players|tournaments|scorers|referees|courts|leaderboard|academies)$/.test(p);
 var $=function(i){return document.getElementById(i)};
