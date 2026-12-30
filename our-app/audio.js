@@ -1,9 +1,9 @@
 'use strict';
 // The score: a produced trap instrumental ("Need for Speed", Mixkit Stock Music Free License: web and online ads allowed), cut live to the play.
-// The page adds sound effects only: horn hits on the taps, risers, impacts, and the real crowd of this game (hall.mp3, roar.mp3, no commentary).
+// The page adds sound effects only: risers, impacts, and the real crowd of this game (hall.mp3, roar.mp3, no commentary).
 // The recording drops at bar 8. The shot, from tap to net, lasts two bars, so its drum fill always ends exactly as the ball goes in.
 function initSound(onHeart){
- const RATE=.972,BAR=60/140*4/RATE,STEP=BAR/16,KEY=2+12*Math.log2(RATE); // at this speed the first celebration cut lands on the snare. KEY tunes the horns to the track (E minor)
+ const RATE=.972,BAR=60/140*4/RATE,STEP=BAR/16; // The beat follows the original cut.
  const A=new (window.AudioContext||window.webkitAudioContext)(),R=A.sampleRate,TAU=Math.PI*2,rnd=()=>Math.random()*2-1,clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
  const gain=(v,to)=>{const g=A.createGain();g.gain.value=v;if(to)g.connect(to);return g},pass=(type,hz,to,q=.7)=>{const f=A.createBiquadFilter();f.type=type;f.frequency.value=hz;f.Q.value=q;f.connect(to);return f};
  const limit=A.createDynamicsCompressor();limit.threshold.value=-6;limit.knee.value=3;limit.ratio.value=20;limit.attack.value=.002;limit.release.value=.12;
@@ -18,10 +18,6 @@ function initSound(onHeart){
  /* ---- sound effects, each drawn once ---- */
  const make=(seconds,f)=>{const b=A.createBuffer(1,seconds*R,R),d=b.getChannelData(0),n=d.length;let top=.001;for(let i=0;i<n;i++){d[i]=f(i/R,i)*Math.min(1,(n-i)/400);top=Math.max(top,Math.abs(d[i]))}for(let i=0;i<n;i++)d[i]/=top;return b};
  const sweep=(lo,hi,fall)=>{let p=0;return t=>{p+=TAU*(lo+hi*Math.exp(-t*fall))/R;return Math.sin(p)}},high=()=>{let x=0,y=0;return (v,k=.86)=>{y=k*(y+v-x);x=v;return y}},low=k=>{let y=0;return (v,a=k)=>y+=(v-y)*a};
- // brass: a power chord of band-limited saws whose brightness snaps open and closes again
- const saw=f=>{let p=Math.random(),d=f/R;return ()=>{p+=d;if(p>=1)p-=1;let v=2*p-1;if(p<d){const x=p/d;v-=x+x-x*x-1}else if(p>1-d){const x=(p-1)/d;v-=x*x+x+x+1}return v}};
- const stack=(root,list,spread)=>list.flatMap(([semi,level])=>[-spread,0,spread*.8].map(c=>[saw(root*2**((semi+c)/12)),level]));
- const brass=seconds=>{const v=stack(146.83,[[-12,1],[0,1],[7,.75],[12,.7],[19,.3]],.11),a=low(.1),b=low(.1);return make(seconds,t=>{let x=0;for(const [f,l] of v)x+=f()*l;const open=.05+.42*Math.min(1,t/.018)*Math.exp(-t*5.5)+.07*Math.exp(-t*1.2);return Math.tanh(1.25*b(a(x,open),open))*Math.min(1,t/.006)*Math.exp(-t*(1.4/seconds))*clamp((seconds-t)/.09)})};
  const kit=(()=>{
   const k=sweep(47,190,34),kn=low(.5),b=sweep(43,110,8),bn=low(.02),ch=high(),cl=low(.4),sh=high(),sb=sweep(178,90,30),cr=high(),hb=sweep(58,60,22),hl=low(.05);
   return {
@@ -32,14 +28,13 @@ function initSound(onHeart){
    crash:make(2.4,t=>cr(rnd()+.35*Math.sin(TAU*3170*t+3*Math.sin(TAU*1210*t)),.8)*Math.exp(-t*2)),
    tick:make(.06,t=>(Math.sin(TAU*2350*t)+.6*Math.sin(TAU*3710*t))*Math.exp(-t*110)),
    heart:make(.34,t=>Math.tanh(4*hb(t)*Math.exp(-t*14))+.5*hl(rnd())*Math.exp(-t*45)),
-   stab:brass(.42),braam:brass(1.9),noise:make(1,rnd)
+   noise:make(1,rnd)
   }})();
  let live=[];
  function hit(name,t,vol,{semi=0,wet=0}={}){
   const n=A.createBufferSource(),g=gain(vol,bus);n.buffer=kit[name];n.playbackRate.value=2**(semi/12);n.connect(g);if(wet)g.connect(gain(wet,room));
   t=Math.max(t,A.currentTime);n.start(t);live.push([n,g,t]);n.onended=()=>{g.disconnect();live=live.filter(e=>e[0]!==n)}
  }
- const horn=(t,vol,semi,long)=>hit(long?'braam':'stab',t,vol,{semi:semi+KEY,wet:.4});
  function sweepUp(t,seconds,vol){ // a riser that stops dead a breath before the hit
   const n=A.createBufferSource(),f=pass('bandpass',300,bus,1.1),g=gain(0,f),o=A.createOscillator(),of=pass('lowpass',500,bus),og=gain(0,of),end=t+seconds;
   n.buffer=kit.noise;n.loop=true;n.connect(g);f.frequency.setValueAtTime(300,t);f.frequency.exponentialRampToValueAtTime(7200,end);g.gain.setValueAtTime(.0008,t);g.gain.exponentialRampToValueAtTime(vol,end-.04);g.gain.linearRampToValueAtTime(0,end);
@@ -83,7 +78,7 @@ function initSound(onHeart){
   win:{play:DROP,cut:[25,18000],level:2.1,crowd:[.15,900,.75,5200]},        // it drops
   after:{cut:[25,18000],level:1.15,crowd:[.14,900,.13,1600]}
  };
- let name='',due=0,t0=0,step=0,last=-1;
+ let name='',due=0,t0=0,step=0;
  function tick(){ // heartbeat and clock, on the beat
   if(A.state!=='running'||name!=='hunt'&&name!=='ready')return;const at=A.currentTime;
   if(at-(t0+step*STEP)>.25)step=Math.ceil((at-t0)/STEP);
@@ -101,15 +96,14 @@ function initSound(onHeart){
   if(m==='rise')sweepUp(at+.3,2.5,.34);
   if(m==='flight'&&left>.2){const lead=Math.min(left,BAR);spin(8-lead/BAR,0,0,at+left-lead); // the fill ends on the net
    sweepUp(at+Math.max(.05,left-2.2),Math.min(2.2,left-.05)-.03,.6);for(let k=0;k<3;k++){const t=at+left-BAR-(3-k)*STEP*4;if(t>at+.3)heart(t,.8+.1*k)}}
-  if(m==='win'){hit('boom',at,.8);hit('crash',at,.8,{wet:.2});horn(at,.5,0,true);horn(at,.5,12);
+  if(m==='win'){hit('boom',at,.8);hit('crash',at,.8,{wet:.2});
    for(const [v,s] of [[.4,1.1],[.7,2.6],[.2,5]])roar.gain.setTargetAtTime(v,at+s,.35);hit('crash',at+BAR*2,.4)} // it bursts, swells again as the phone lands, then makes room
  }
  return {
   mood,context:A,out,
   enable(on){if(on){if(navigator.audioSession)navigator.audioSession.type='playback';A.resume()} // iPhones: play even with the silent switch on
    glide(bus.gain,on?1:0,on?.05:.02)},
-  pop(){if(A.currentTime-last<.09)return;last=A.currentTime;hit('tick',A.currentTime,.16,{semi:-7})},
-  confirm(level=0){const t=A.currentTime;hit('boom',t,.45+.1*level);hit('clap',t,.5,{wet:.5});horn(t,.6+.1*level,[0,3,7][level]??0);horn(t,.3+.08*level,([0,3,7][level]??0)-12,true)}, // each tap is a hit, and each one is higher
+  threePoint(){const t=A.currentTime;hit('boom',t,.65);hit('clap',t,.5,{wet:.5});},
   whoosh(){sweepUp(A.currentTime,.34,.25)},
   grab(){const t=A.currentTime;hit('snare',t,.6,{semi:-7,wet:.2});hit('kick',t,.6)}, // leather in the hands
   zero(){const t=A.currentTime,g=gain(0,pass('lowpass',2400,bus));g.gain.setValueAtTime(.12,t);g.gain.setValueAtTime(.12,t+.34);g.gain.linearRampToValueAtTime(0,t+.38);for(const f of [233,277,349]){const o=A.createOscillator();o.type='sawtooth';o.frequency.value=f;o.connect(g);o.start(t);o.stop(t+.4)}}, // the arena horn

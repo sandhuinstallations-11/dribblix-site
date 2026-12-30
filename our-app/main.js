@@ -37,7 +37,9 @@ function scheduleStats(){
 const scorer=createScorer({
  onChange(kind){
   if(kind==='state'){heldAt=performance.now();beatAt=heldAt-620;scheduleStats()}
-  tellStep();if(kind==='layout')measure();dock();mixSound(kind==='tap');if(kind==='tap'&&audible)sound.confirm(scorer.beat-1);dirty=true}, // the hit comes after the mood change, or the change would cut it off
+  tellStep();if(kind==='layout')measure();dock();mixSound(kind==='tap');
+  if(kind==='tap' && scorer.beat===3 && audible)sound.threePoint();
+  dirty=true},
  onFrame(n,st){
   const past=f=>st.playing&&lastFrame<f&&n>=f&&n-lastFrame<6;
   if(audible){if(past(925))sound.whoosh();if(past(film.catch))sound.grab();if(past(film.buzzer))sound.zero()}
@@ -148,10 +150,9 @@ function mixSound(tapped){
  sound.mood(at!==APP?'calm':scorer.done?(scorer.finished?'after':'win'):b===3?'flight':b===2?(h?'ready':'rise'):b===1?'hunt':'tense',scorer.left)
 }
 $('#sound').onclick=e=>{
- audible=!audible;sound??=initSound(beat);sound.enable(audible);if(audible)sound.pop();mixSound();
+ audible=!audible;sound??=initSound(beat);sound.enable(audible);mixSound();
  const b=e.currentTarget;b.setAttribute('aria-pressed',audible);b.setAttribute('aria-label',audible?'Turn sound off':'Turn sound on');b.lastElementChild.textContent=audible?'Sound on':'Sound off'
 };
-document.addEventListener('click',e=>{if(audible&&e.target.closest('button,a')&&!e.target.closest('#sound'))sound.pop()},true);
 document.addEventListener('visibilitychange',()=>{if(document.hidden){scorer.sleep();sound?.enable(false)}else{if(at===APP)scorer.resume();if(audible){sound.enable(true);mixSound()}}});
 
 /* ---------- layout and frame loop ---------- */

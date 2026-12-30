@@ -11,7 +11,7 @@
       const phrases = ticker.textContent.split('\u00a0').map(text => text.trim()).filter(Boolean);
       ticker.replaceChildren(...phrases.map(text => {
         const phrase = document.createElement('b');
-        phrase.textContent = text;
+        phrase.textContent = text.replace(/\.$/, '');
         return phrase;
       }));
     }

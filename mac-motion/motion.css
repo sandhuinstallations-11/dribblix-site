@@ -21,10 +21,22 @@
   background:url(./court-portrait.svg) center/100% 100% no-repeat;
  }
 }
-#home .ticker{background:#101112;border-top:1px solid #ffffff24;color:#ff782c}
-#home .ticker b{font-weight:inherit}
-#home .ticker b:nth-child(even){color:#ff5241}
-#home .ticker b::after{content:"";display:inline-block;width:.42em;height:.42em;border-radius:50%;vertical-align:.14em;margin:0 .9em;background:currentColor}
+/* Match the footer's white, white, orange sequence on the opening court. */
+#home .ticker, .end .strip {
+  background:#101112cc;border-block:1px solid #fff2;color:#fff;
+  padding:14px 0;font:700 clamp(15px,1.4vw,24px)/1.2 'Mona Sans',Arial,sans-serif;
+  letter-spacing:-.02em;text-transform:uppercase;
+}
+#home .ticker b{font:inherit}
+#home .ticker b:nth-child(3n),.end .strip em{color:var(--orange)}
+#home .ticker b::after,.end .strip i{
+  content:"";display:inline-block;width:.5em;height:.5em;border-radius:50%;
+  vertical-align:.1em;margin:0 1em;background:var(--orange)
+}
+#home .ticker span{animation-duration:36s}
+@media(prefers-reduced-motion:reduce){
+  #home .ticker span,.end .strip div{animation:none}
+}
 #home .db-sign{position:absolute;top:77%;left:50%;translate:-50% -50%;rotate:-7deg;width:min(78vw,61svh);height:auto;pointer-events:none;overflow:visible;fill:none;stroke:white;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 2px 6px black)}
 .db-sign path{stroke-dasharray:1;stroke-dashoffset:1}
 .db-sign path:nth-child(n+10){stroke:#ff782c}
