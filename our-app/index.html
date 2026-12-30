@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#070a0e">
+<title>Our App | Dribblix</title>
+<meta name="description" content="Score a real buzzer-beater yourself. Dribblix records live basketball games, player stats and local tournaments across India.">
+<link rel="icon" href="/our-app/logo.png">
+<link rel="preload" href="/kit/fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/our-app/style.css">
+<link rel="stylesheet" href="/pages/our-app.css?v=3">
+<link rel="stylesheet" href="demo.css"><link rel="stylesheet" href="/finish.css"><script defer src="/finish.js"></script><link rel="stylesheet" href="/fixes.css"></head>
+<body>
+<svg style="position:absolute;width:0;height:0" aria-hidden="true"><defs>
+<symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="M12 2v19M4 13l8 8 8-8"/></symbol>
+<symbol id="start" viewBox="0 0 24 24"><path fill="currentColor" stroke-linejoin="round" d="M6 4v16l13-8z"/></symbol>
+<symbol id="ig" viewBox="0 0 24 24"><rect x="2" y="2" rx="6" width="20" height="20"/><circle cx="12" cy="12" r="4.6"/><circle cx="18" cy="6" r=".65"/></symbol>
+<symbol id="yt" viewBox="0 0 24 24"><rect x="1" y="4.5" rx="5" width="22" height="15"/><path fill="currentColor" d="m10 9 5 3-5 3z"/></symbol>
+</defs></svg>
+<header>
+<a class="logo" href="/"><img src="/our-app/logo.png" alt="Dribblix home"><span>← Back to home</span></a>
+<nav id="nav" aria-label="Main"><div class="mosaic" aria-hidden="true"><img alt="" src="/img/sekhon.jpg"><img alt="" src="/img/menu-app.jpg"><img alt="" src="/img/menu-tutorials.jpg"><img alt="" src="/img/menu-matches.jpg"></div><a href="/">Home</a><a aria-current="page" href="/our-app/">Our App</a><a href="/stats/">Stats</a><a href="/tutorials/">Tutorials</a><a href="/coming-soon/#matches">Matches</a></nav>
+<button id="sound" aria-label="Turn sound on" aria-pressed="false"><span id="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span>Sound off</span></button>
+<a class="pill get" href="/#download"><span>Download Dribblix</span> <svg><use href="#out"/></svg></a>
+<button id="menu" aria-expanded="false" aria-label="Menu" aria-controls="nav"><i></i><i></i></button>
+</header>
+
+<main id="stage">
+<canvas id="court" aria-hidden="true"></canvas>
+<div id="hall" aria-hidden="true"><picture data-n="1"><source media="(max-aspect-ratio:1/1)" srcset="/our-app/hall-ball-tall.webp"><img src="/our-app/hall-ball-wide.webp" alt=""></picture><picture data-n="2" data-from="0"><source media="(max-aspect-ratio:1/1)" srcset="/our-app/hall-wing-tall.webp"><img src="/our-app/hall-wing-wide.webp" alt=""></picture><picture data-n="2" data-from="1"><source media="(max-aspect-ratio:1/1)" srcset="/our-app/hall-corner-tall.webp"><img src="/our-app/hall-corner-wide.webp" alt=""></picture><picture data-n="3"><source media="(max-aspect-ratio:1/1)" srcset="/our-app/hall-net-tall.webp"><img src="/our-app/hall-net-wide.webp" alt=""></picture><video data-n="3" muted playsinline preload="none"></video></div>
+<div id="veil"></div>
+
+<div id="film" aria-label="Bhavnagar game replay">
+<div id="view"><div id="frame"><video aria-label="Sehaj Sekhon’s final three for Indian Railways against Punjab" playsinline muted preload="none" disablepictureinpicture disableremoteplayback></video></div><div id="spot"></div><canvas id="fx"></canvas><div id="grain"></div>
+<button class="tag" data-n="88" tabindex="-1"><b>88</b><span>Tushal Singh<small>Indian Railways</small></span></button>
+<button class="tag" data-n="1" tabindex="-1"><b>1</b><span>Sehaj Sekhon<small>Indian Railways</small></span></button>
+<div id="shade"></div>
+</div></div>
+<div id="ghost" aria-hidden="true"></div>
+
+<div id="phone">
+<div id="metal"></div><i class="edge"></i><i class="edge side"></i>
+<div id="glass">
+<div id="live">
+<div class="bar"><svg viewBox="0 0 24 24"><path d="M20 12H4M11 5l-7 7 7 7"/></svg><img src="/our-app/logo.png" alt=""><i><svg viewBox="0 0 24 24"><path d="m4 20 1-5L16 4l4 4L9 19z"/></svg></i><i>End</i></div>
+<div class="board">
+<div class="side home"><small></small><b class="hs">70</b></div>
+<div class="time"><small>QUARTER 4</small><b class="clk">2.0</b><small class="state">GAME CLOCK</small></div>
+<div class="side away"><small></small><b>72</b></div>
+<div class="tools"><span><b>–</b><small>SHOT<br>CLOCK</small></span><i class="on"><svg viewBox="0 0 24 24"><path stroke-width="4" d="M5 20v-8M12 20V4M19 20v-5"/></svg>Advanced Stats</i><i><svg viewBox="0 0 24 24"><path d="M3 8h17l-4-4M21 16H4l4 4"/></svg>Substitution</i><i><svg viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></svg>Clear Play</i></div>
+</div>
+<div class="log" aria-live="polite"></div>
+<div class="team home"><small></small><div></div></div>
+<div class="team away"><small></small><div></div></div>
+<div class="pad"><i><b>2</b><span>2PT made<small>BUCKET</small></span></i><i class="miss"><b>2</b><span>2PT missed<small>ATTEMPT</small></span></i><button id="three"><b>3</b><span>3PT made<small>BUCKET</small></span></button><i class="miss"><b>3</b><span>3PT missed<small>ATTEMPT</small></span></i><i><b>1</b><span>FT made<small>BUCKET</small></span></i><i class="miss"><b>1</b><span>FT missed<small>ATTEMPT</small></span></i></div>
+<div id="climb"><small>Game leaders · Final</small><div></div></div>
+<div class="foot"><i>Undo</i><i>Out of Bounds</i><i>Timeout</i></div>
+</div>
+<div id="sheet"><div id="screens"></div>
+<div id="pop" aria-hidden="true"></div>
+<canvas id="rows" width="720" height="1560" aria-hidden="true" hidden></canvas></div>
+</div>
+</div>
+
+<div id="ghostline" aria-hidden="true"></div>
+
+<section id="guide" aria-live="polite"><div class="label"></div><h2></h2><p></p><div id="flightNote" aria-hidden="true"><i></i><span>Sehaj Sekhon</span><b>3PT</b></div><div id="bug" aria-hidden="true"><span>RAIL <b class="hs">70</b></span><b class="clk">2.0</b><span><b>72</b> PUN</span></div><div class="row"><button class="pill" data-next>Player stats</button><button class="link" id="again">Replay</button></div></section>
+
+<div id="rail"><button data-go="5">Player stats</button></div>
+<section id="cue" aria-live="polite"><div class="label">Recorded game</div><h2></h2><p></p><div class="row"><button class="pill"></button></div></section>
+
+<footer>
+<div class="social"><a href="https://www.instagram.com/dribblix_india/" target="_blank" rel="noopener"><svg><use href="#ig"/></svg> @dribblix_india</a><a href="https://www.youtube.com/@dribblixapp" target="_blank" rel="noopener"><svg><use href="#yt"/></svg> @dribblixapp</a></div>
+<div class="small"><span>© Dribblix 2026</span><a href="/privacy/">Privacy</a><a href="/support/">Support</a><a href="/delete-account/">Delete account</a><button id="credits">Credits</button></div>
+</footer>
+</main>
+
+<button id="prompt" hidden></button><aside id="dock" aria-label="Your place in the tour">
+<button id="back" aria-label="Back"><span class="ring"><svg><use href="#down"/></svg></span><span>Back</span></button>
+<div id="map"></div>
+<div id="reel"><button id="pp" aria-label="Pause"><span><i></i><i></i></span></button><div id="beats"><div id="fill"></div><input type="range" min="0" max="1000" step="1" value="0" aria-label="Scrub the play"></div></div>
+<button id="skip"></button>
+</aside>
+
+<dialog id="modal"><button id="close" aria-label="Close">×</button><div class="label">Credits</div>
+<p><b>Match footage</b> · Indian Railways 73, Punjab 72, Senior National Basketball Championship, Bhavnagar, 8 January 2025. Sehaj Sekhon (Sahaij Pratap Singh Sekhon) won it at the buzzer. Footage by SportsCast India for the Basketball Federation of India, edited, slowed down and colour graded. The line traces the pass and shot using the recorded frame positions. Music from Mixkit: Lil Sky Beats, G Eazy NBA Type, Find Me, Nav Type and the fallback track Need for Speed. The crowd is the real crowd from this game. The #88 identification as Tushal Singh is based on a tournament roster and the jersey in the broadcast. This is a scoring demo. </p>
+<p>Nothing you tap is saved.</p><p><a href="https://www.onmanorama.com/sports/other-sports/2025/01/08/senior-national-basketball-sekhon-buzzer-beater-sejin-dunk.html" target="_blank" rel="noopener">Match scoring report ↗</a> · Onmanorama, 8 January 2025. Rebounds supplied by Dribblix.</p></dialog>
+<p id="plain">To play the full tour, open this page as a link in Safari or Chrome.</p><noscript><style>.row,#sound,#menu,#dock,.get{display:none!important}#plain{display:block!important}</style></noscript>
+<script src="film.js"></script><script src="audio.js"></script><script src="/our-app/court.js"></script><script src="fx.js"></script><script src="scorer.js"></script><script src="main.js"></script>
+</body></html>

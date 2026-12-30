@@ -1,0 +1,38 @@
+@import url(/kit/shared.css);
+/* The homepage's type, header, menu and buttons on the scorer tour. The phone itself is the app and is not touched. */
+:root{--o:#ff7024;--w:#f9fbff;--ink:#101112}
+body{font-family:'Mona Sans',Arial,sans-serif}
+#stage,.stats #stage,[data-at="9"] #stage{background:url(/kit/court-lines.svg) center/cover,#101112}
+#veil{background:linear-gradient(90deg,#101112d9,#10111273 34%,transparent 56%)}#veil:after{background:linear-gradient(270deg,#101112f2 8%,#101112b8 32%,transparent 52%)}
+.stats #veil,[data-at="9"] #veil{display:none}
+h1,h2,#rail button,#mission .line{transform:none}h1,h2{margin:0}
+h1,h2,#ghost,#ghostline,#rail button,#mission .line,#mission h2,#flightNote b{font-weight:750!important}
+h1,h2,#mission .line{letter-spacing:-.028em!important;line-height:.7!important}
+h1 em,h2 em,.line em{font-family:Accent,Gloock,serif;font-weight:400;letter-spacing:-.024em;word-spacing:.05em}
+#mission .line em{color:transparent}
+.label{font-weight:700;text-transform:uppercase;letter-spacing:.06em}.label:before{content:none}
+
+header{z-index:21;left:3vw;right:3vw;top:max(2.6svh,env(safe-area-inset-top));gap:12px;font-weight:700;letter-spacing:-.035em}
+.logo img{width:clamp(110px,11vw,205px)}
+header .get{height:46px;padding:0 1em;gap:.65em;border-radius:9px;background:var(--o);color:#101112;font-size:clamp(14px,1.13vw,21px);letter-spacing:-.035em}
+header #menu{display:grid;align-content:center;justify-items:center;gap:6px;width:46px;height:46px;border-radius:9px;background:#fff;color:#101112}
+#menu i{width:22px;height:2px;background:currentColor;transform:skew(-19deg);transition:.26s}
+#menu[aria-expanded=true] i:first-child{transform:translateY(4px) rotate(45deg)}#menu[aria-expanded=true] i:last-child{transform:translateY(-4px) rotate(-45deg)}
+header nav{position:fixed;z-index:-1;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;padding:80px 2vw 30px 48%;transform:none;border:0;border-radius:0;background:url(/kit/court-lines.svg) center/cover,#101112;visibility:hidden;clip-path:ellipse(120% 0% at 50% 0%);transition:clip-path .45s cubic-bezier(.68,0,.32,1),visibility 0s .45s}
+header nav.open{display:flex;visibility:visible;clip-path:ellipse(120% 145% at 50% 0%);transition:clip-path .56s cubic-bezier(.18,.82,.16,1)}
+header nav>:is(button,a){height:auto;min-height:44px;font:750 min(5.6vw,10svh)/1.04 'Mona Sans',Arial,sans-serif;letter-spacing:-.045em;text-transform:uppercase;text-shadow:none}
+
+.scene .pill,#guide .pill,#cue .pill{border-radius:12px;background:var(--o);color:#101112;font-weight:750;letter-spacing:-.03em}
+.scene .pill.ghosted,#guide .pill.ghosted{background:#ffffff24;box-shadow:none;color:var(--w)}
+@media(hover:hover){header .get:hover,header #menu:hover,.scene .pill:hover,#guide .pill:hover,#cue .pill:hover{background:#ff924d;color:#101112}}
+.badges a{border-radius:12px;border-color:#ffffff5e;background:#04080ec7}
+@media(min-aspect-ratio:1.001) and (min-height:561px){#ghost,#ghostline{transform:translate(calc(var(--mx,0)*-34px),calc(var(--my,0)*-20px))}}
+@media(max-aspect-ratio:1/1){
+  header{gap:7px}.logo img{width:26vw}
+  #veil{background:linear-gradient(0deg,#101112f0 22%,#101112b0 54%,transparent 76%)}#veil:after{background:linear-gradient(0deg,#101112f2 20%,#10111299 40%,transparent)}
+  #dock{font-size:12px;letter-spacing:-.03em}#dock>*{min-width:0}
+  header .get{font-size:13px;padding:0 10px}header .wide{display:none}
+  header nav{justify-content:flex-start;padding:40svh 4vw 4svh}
+  header nav>:is(button,a){font-size:min(11vw,6.4svh)}
+}
+@media(prefers-reduced-motion:reduce){header nav,header nav.open{transition:none}}

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="270 -510 900 1920" preserveAspectRatio="xMidYMid meet" fill="none" stroke="#d8c2a9" stroke-opacity=".44" stroke-width="3" stroke-linejoin="round">
+  <!-- Centre (720,450) is shared with the desktop court and the light sweeps. -->
+  <path d="M324 -290H1116V1190H324Z"/>
+  <path d="M324 450H1116"/>
+  <circle cx="720" cy="450" r="95"/>
+  <path d="M372 -290V-110A357 357 0 0 0 1068 -110V-290"/>
+  <path d="M1068 1190V1010A357 357 0 0 0 372 1010V1190"/>
+  <path d="M590 -290V17H850V-290"/>
+  <path d="M850 1190V883H590V1190"/>
+  <circle cx="720" cy="17" r="95"/>
+  <circle cx="720" cy="883" r="95"/>
+  <path d="M672 -226H768M672 1126H768"/>
+  <circle cx="720" cy="-207" r="13"/>
+  <circle cx="720" cy="1107" r="13"/>
+  <path d="M654 -226V-207A66 66 0 0 0 786 -207V-226"/>
+  <path d="M786 1126V1107A66 66 0 0 0 654 1107V1126"/>
+</svg>

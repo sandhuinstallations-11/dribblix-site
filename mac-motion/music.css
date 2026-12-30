@@ -1,0 +1,26 @@
+header button.db-music {
+  width:44px;height:44px;flex:none;display:grid;place-items:center;padding:0;
+  background:#171819;color:white;border:1px solid #ffffff65;border-radius:50%;
+  cursor:pointer;pointer-events:auto;margin-left:auto;
+}
+header .db-music svg {width:22px;height:22px;stroke:currentColor;fill:none}
+header .db-music[aria-pressed=true] {color:#ff873f;border-color:currentColor}
+header .db-music[aria-pressed=true] .slash {display:none}
+header .db-music:focus-visible {outline:3px solid #ff762f;outline-offset:3px}
+body header .db-music + :is(.get,#sound) {margin-left:0}
+#nav.open ~ .db-music {visibility:hidden}
+@media(max-width:420px){
+  body header:has(.db-music) {gap:5px}
+  body header:has(#sound) .logo span {display:none}
+  body header:has(#sound) .logo img {max-width:18vw}
+  body header:has(.db-music) a.get.get {padding-inline:9px!important;font-size:13px!important}
+}
+@media(max-width:480px){
+  header:has(.db-music) a.get:has(.branded) .branded {display:none}
+  header:has(.db-music) a.get:has(.branded)::before {content:"Get App";white-space:nowrap}
+}
+
+/* Keep the scorer's original control available if the shared player fails to load. */
+header .db-music + #sound {display:none}
+header .db-music {box-shadow:0 0 0 1px #ffffff70,0 1px 5px #0003}
+body:has(#home) header .open,header.top .burger {box-shadow:0 0 0 1px #8889,0 1px 5px #0003}

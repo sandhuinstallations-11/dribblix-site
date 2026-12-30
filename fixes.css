@@ -1,0 +1,212 @@
+/* Layout and type fixes for Arsh's 13 flaws, 30 Dec 2026. Loaded last on every page. No motion here. */
+
+/* 2: one bold typeface, no thin serif */
+:is(h1,h2,h3,.big,.line,.strip,.choice) em,.type div:first-child,.news div:first-child{font:inherit!important;letter-spacing:inherit!important;word-spacing:0!important}
+.num,.blank{font-family:'Mona Sans',sans-serif!important;font-weight:800!important}
+
+/* 8: dark letters on cream. Its own file, because a colour invert bleaches the basketballs white. */
+.follow .inlineBrand,.get-title img,html:not(.open):not(:has(.stats-page)) .top:not(.on-dark *) .logo img{content:url(/img/logo-dark.png);filter:none}
+/* The orange x starts at 80.7% of the logo. Any later leaves its two left tips white. */
+#home .word img+img{clip-path:polygon(28.4% 0,35.55% 0,35.55% 36%,28.4% 36%,28.4% 0,74.4% 0,100% 0,100% 100%,80.7% 100%,80.7% 36%,74.4% 36%,74.4% 0)}
+.dark .brand{filter:drop-shadow(0 1px 5px #0008)}
+
+/* 4: real tournaments on the landing page */
+.calendar [data-next-tournaments]{list-style:none;margin:1.2em 0;padding:0;display:grid;gap:8px}
+.calendar [data-next-tournaments] li{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center;background:#fff;border-radius:14px;padding:12px 14px}
+.calendar [data-next-tournaments] time{color:#c44808;font-weight:750;white-space:nowrap;font-size:14px}
+.calendar [data-next-tournaments] b,.calendar [data-next-tournaments] small{display:block}
+
+@media(max-width:600px){
+ /* 9: Get App sits top right, as on every other page */
+ header nav,#menu .controls{justify-content:flex-end;gap:8px}
+ header nav .get{margin-left:auto}
+ header nav .open{margin-left:0}
+ #play h2{font-size:12.4vw}
+ #play{min-height:62svh;gap:4svh}
+ .calendar{padding-block:9svh 5svh}
+ .calendar>div{width:100%}
+ .calendar figure{display:none}
+
+ /* 9 and 11: compact footers, the top-right button is the only download button */
+ .end nav:nth-of-type(2) a:is([href*="apps.apple"],[href*="play.google"]),
+ .site-foot .get,.site-foot .strip,.cs-hero .badges,.tut .badges,#cs .cs-chapter .pill,#cs .cs-end>:not(.cs-follow){display:none}
+ .site-foot{padding:3vw}
+ .site-foot .panel{display:grid;grid-template-columns:1fr 1fr;height:auto;min-height:0;gap:22px 2vw;padding:34px 5vw 12px;border-radius:6vw;align-items:start}
+ .site-foot .footer-brand{position:static;translate:none;grid-column:1/-1;width:54%;justify-self:center}
+ .site-foot .col{height:auto;justify-items:center}
+ .site-foot .legal{position:static;grid-column:1/-1;flex-wrap:wrap;justify-content:center;gap:0 12px;font-size:10px}
+ .site-foot .legal span{width:100%;margin:0;text-align:center}
+
+ /* 10: headline readable, nothing slides under the header */
+ .top:has(~.cs-nav):before{display:block;inset:-40px -3vw -6px;background:#101112;opacity:1}
+ .cs-nav{border-radius:0;background:#101112}
+ .cs-rig{--h:min(60svh,140vw)}
+ #cs .cs-chapter{display:flex;flex-direction:column;justify-content:flex-end;gap:8px;padding:0 var(--x) calc(22px + env(safe-area-inset-bottom))}
+ #cs .cs-chapter h2,#cs .cs-chapter .cs-foot{position:static}
+ #cs .cs-chapter h2{font:800 min(10.4vw,6.4svh)/1 'Mona Sans',sans-serif;letter-spacing:-.055em}
+ #cs .cs-chapter p{max-width:none;font-size:16px}
+ #cs .cs-end{min-height:0;padding:24px var(--x)}
+}
+
+/* 1, 5, 6, 7: more video, a shorter scoring panel, words between them instead of on top.
+   The panel height is fixed so the text and film can be placed from it. */
+@media(max-width:600px) and (orientation:portrait){
+ body{--panel:208px;--above:calc(var(--dock) + max(1.9svh,10px,env(safe-area-inset-bottom)) + 7px)}
+ .app:not(.party) #view{height:calc(100svh - var(--above) - var(--panel) - 70px)}
+ .app:not(.party) #guide{top:auto;bottom:calc(var(--above) + var(--panel) + 8px)}
+ .app #guide h2{font-size:min(8.4vw,4.6svh)}
+ .app #guide .shortLine{display:none}
+ body #phone.panel{width:92vw;height:var(--panel);border-radius:22px}
+ body .panel #glass{height:100%;border-radius:20px}
+ body .panel #live{height:100%;padding:8px;justify-content:space-between}
+ body .panel .board{padding:4px 8px;border-radius:13px;align-items:center}
+ body .panel .board .side b{margin-top:2px;font-size:32px}
+ body .panel .board .side small{font-size:9px}
+ body .panel .time{padding:4px 0;gap:1px}
+ body .panel .time b{font-size:24px}
+ body .panel .time small:first-child{display:none}
+ body .panel .log{margin:0;font-size:12px}
+ body .panel .card{height:54px;gap:3px}
+ body .panel .card b{font-size:25px}
+ body .panel .pad{margin:0}
+ body .panel #three{height:44px}
+ /* The tag takes the status line's place while it waits. For the 3PT the button itself says it, so no player is covered. */
+ #prompt{font-size:11px;padding:3px 9px;border-radius:7px;translate:0 16px}
+ #prompt:after{width:12px;height:6px}
+ body:has(#prompt:not([hidden])) .log{visibility:hidden}
+ body:has(#three.guide) #prompt:not([hidden]){visibility:hidden}
+ body:has(#prompt:not([hidden])) #three.guide small{font-size:0}
+ body:has(#prompt:not([hidden])) #three.guide small:after{content:'CLICK HERE';font-size:10px}
+
+ body.party{--panel:226px;--words:112px}
+ .party #guide.final{height:var(--words)}
+ .party #phone.panel{translate:0 max(0px,calc(51svh - var(--edge) - var(--dock) - 25px - var(--words) - var(--panel)/2))}
+ .party #phone.panel #climb p:nth-child(n+4){display:none}
+ .party #phone.panel #climb div{height:auto}
+ .party #frame video{filter:none}
+ .party #shade{background:linear-gradient(#050810b3,transparent 16%,transparent 55%,#070a0f 98%)}
+ .party #shade:before{opacity:0}
+}
+
+/* ---- Arsh's Mac list, 30 Dec 2026 ---- */
+
+/* Placeholders waiting for Arsh are always labelled */
+.pending{font:750 12px/1.3 'Mona Sans',sans-serif!important;letter-spacing:.02em!important;text-transform:none;color:#ff9a5c}
+
+/* 1: no Dribblix word top left of the landing page. The hero logo is back, motion.css places it. */
+header .brand{display:none}
+header nav{margin-left:auto}
+@media(max-width:600px){.court{--title-width:0px!important}.court .since{display:none!important}}
+
+/* 3: community message */
+#play{min-height:0;padding:14svh 5vw}
+#play h2{font-size:min(7.4vw,13svh)}
+
+/* 5: dates in one column, name beside them on the same line */
+.calendar [data-next-tournaments]{grid-template-columns:max-content minmax(0,1fr);gap:10px 22px}
+.calendar [data-next-tournaments] li{grid-column:1/-1;grid-template-columns:subgrid;align-items:baseline}
+.calendar [data-next-tournaments] :is(b,small){line-height:1.35}
+.calendar [data-next-tournaments] small{color:#5c5a53}
+.calendar p,.calendar li *{margin:0}
+@media(min-width:601px){
+ .calendar h2{font-size:min(5.4vw,11svh)}
+ .calendar>div{flex:0 1 46vw}
+ /* 4: real standings */
+ .calendar figure{width:36vw}
+}
+.calendar figure img{border-radius:8px;display:block}
+
+/* 7: Sehaj as a cutout, no frame. Hangs just past the edge so the slow lift never shows a gap. */
+.choice .side.on{top:auto;bottom:-10px;left:-7vw;width:min(38vw,74svh)}
+@media(max-width:600px){.choice .side.on{left:-5vw;width:min(72vw,33svh)}}
+.side.on img{mask-image:linear-gradient(90deg,#000 88%,transparent);display:block;height:auto;max-height:none;translate:none;rotate:none;border:0;border-radius:0;box-shadow:none}
+
+/* 8 */
+.feature h2.hype{font-size:min(5.2vw,11svh);line-height:1.02;max-width:9.5em}
+
+/* 13: the Dribblix logo is all white on the download button, and keeps its orange x in text links. */
+.mini-mark{width:4.244em;font-size:1.16em;vertical-align:-.12em}
+a.get.get{background:#cc4700!important;color:#fff!important}
+@media(hover:hover){a.get.get:hover{background:#b33e00!important;color:#fff!important}}
+.roll .mini-mark{--x:#ff7024;
+ background:linear-gradient(var(--x) 0 0) 30.6% 0/7.15% 36% no-repeat,linear-gradient(var(--x) 0 0) 80.1% 0/7.15% 36% no-repeat,linear-gradient(90deg,currentColor 80.7%,var(--x) 0)}
+@media(min-width:601px){
+ header .get,.top .get,#menu .controls .get{min-height:38px!important;height:38px!important;font-size:14px!important;padding:0 13px!important}
+}
+
+/* 11 */
+.chapters img{display:block;aspect-ratio:16/9;object-fit:cover}
+
+/* 12: five cards with real posts */
+.posts{background:var(--paper)}
+@media(min-width:601px){
+ .follow{padding:11svh 4vw 0}
+ .posts{padding:7svh 4vw 11svh;overflow:hidden}
+ .posts .fan{height:min(30vw,54svh);margin:0}
+ .posts .fan a{aspect-ratio:4/5}
+ .posts .fan img{border-radius:1.2vw;width:100%;height:100%;object-fit:cover;object-position:center;box-shadow:0 18px 40px #0003;background:#111}
+ .posts .fan b{position:absolute;left:10px;bottom:10px;background:#101112;color:#fff;font-size:12px;border-radius:20px;padding:5px 11px}
+}
+@media(max-width:600px){.posts{display:none}.hand img{object-fit:contain;aspect-ratio:4/5;background:#101112}}
+
+/* 18, 19: one download button on top; the Get section is gone but coming-soon/live.js still needs its element */
+#cs .cs-chapter .pill,.cs-hero .badges{display:none}
+#cs .cs-end{min-height:1px;height:1px;padding:0;overflow:hidden;visibility:hidden}
+
+/* 20: final page, store buttons under the big logo */
+/* Always under the footer: the scorer demo has its own #guide.final */
+footer .final{position:absolute;left:50%;top:58%;translate:-50%;width:min(430px,38vw);z-index:1;text-align:center}
+footer .final .stores,footer .final .badges{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0}
+.final .stores a,.final .badges a{display:flex;min-height:56px;height:56px;font-size:16px;padding:0 10px;justify-content:center;background:#000;white-space:nowrap}
+.final .updates{display:flex;justify-content:center;align-items:center;gap:18px;margin:12px 0 0;font-size:14px;color:#c9cbc4}
+.final .updates a{display:flex;align-items:center;min-height:44px;font-weight:750;color:#fff}
+.final .updates a:hover{color:#ff7024}
+.end .footerLogo,.site-foot .footer-brand{top:38%}
+@media(max-width:600px){
+ footer .final{position:static;translate:none;grid-column:1/-1;width:100%;max-width:360px;justify-self:center}
+ body footer .end .final a[href]{display:flex;font-size:14px}
+ .final .updates{display:none}
+}
+
+/* With the game film behind the hero, the black menu button needs an edge */
+header .open{box-shadow:0 0 0 1.5px #ffffff80}
+@media(max-width:600px){
+ .feature h2.hype{font-size:10.4vw}
+ .calendar figure{display:block;width:92%;margin:3svh auto 0}
+ .calendar figure img{max-height:none}
+}
+#home .down{color:#101112}
+/* Reserve room for late pictures, so Download lands on the store buttons */
+.tiles img{aspect-ratio:720/1559}
+.calendar figure img{aspect-ratio:1170/950}
+#download{scroll-margin-top:0}
+
+/* No orange frame around the last page, so the scroll runs straight into it */
+body footer:is(#download,.site-foot){padding:0;background:#101112}
+body footer :is(.end,.panel){border-radius:0}
+
+/* Community message, Arsh's exact words: the heading's style, smaller, white with orange */
+.message{font:800 clamp(16px,min(4.7vw,3vw + 6px),46px)/1.12 'Mona Sans',Arial,sans-serif;letter-spacing:-.057em;word-spacing:.06em;text-transform:uppercase;text-align:center}
+.message p{margin:0 0 .85em}
+.message p:last-child{margin:0}
+#play .message em{font:inherit;letter-spacing:inherit;color:#ff7024}
+.message p:first-child{font-size:1.25em}
+
+/* Highlights: sentence captions and a link under each post */
+#highlights .rail article p{text-transform:none;letter-spacing:0;font-size:14px}
+#highlights .watch{display:inline-flex;align-items:center;min-height:44px;font-weight:750;font-size:14px;color:inherit}
+#highlights .watch:hover{color:#ff7024}
+/* Third is a video too; the picture keeps its own shape */
+#highlights.four-highlights .rail article:nth-child(3) :is(img,iframe){aspect-ratio:9/16}
+#highlights.four-highlights .rail article:nth-child(2) img{aspect-ratio:915/1383}
+@media(min-width:1320px){#highlights.four-highlights .rail{grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}}
+
+/* On court / Off court are plain words until they have a destination */
+.choice a:not([href]){pointer-events:none}
+@media(max-width:600px){.choice .side.off{top:27%;width:min(38vw,20.5svh)}}
+
+/* Our App on phones: the result moves to the centre once the ball is in */
+@media(max-width:600px) and (orientation:portrait){
+ body.app.party #phone.panel{top:50%;bottom:auto;translate:0 -50%}
+ body.app.party #view{height:calc(100svh - var(--above) - var(--words) - 12px)}
+}

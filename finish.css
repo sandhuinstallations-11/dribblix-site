@@ -1,0 +1,88 @@
+@import url("./mac-motion/music.css");
+@import url("./mac-motion/courts.css");
+a.next{border:0;border-radius:100px;background:#151617;color:white;padding:.46em 1.05em .46em .46em;gap:.65em;font-size:clamp(13px,1.16vw,20px);width:max-content;box-shadow:0 5px 18px #0002}
+a.next svg{width:2.25em;height:2.25em;padding:.45em;background:#ff762f;color:#151617;border-radius:50%;box-sizing:border-box}
+a .branded.reel{white-space:nowrap;display:inline-flex;align-items:center;letter-spacing:-.035em}
+.mini-mark{width:4.1em;height:1em;background:currentColor;mask:url('/landing/Dribblix-Logo.png') center/contain no-repeat;-webkit-mask:url('/landing/Dribblix-Logo.png') center/contain no-repeat}
+@media(prefers-reduced-motion:no-preference){
+ .mini-mark{transition:transform .48s cubic-bezier(.16,1,.3,1) .08s}
+ a:is(:hover,:focus-visible) .mini-mark{transform:scale(.93) rotate(-3deg)}
+}
+#sync{max-width:36em;line-height:1.45;margin:1rem auto}
+#totals p[data-count]{font-size:clamp(52px,9vw,160px);margin:.12em 0;font-variant-numeric:tabular-nums}
+body header #nav>a,body #guide h2,body #cue h2{font-family:'Mona Sans',sans-serif;font-weight:800;letter-spacing:-.055em}
+body header #nav>a[aria-current=page]{color:#ff782f}
+body header #nav>a[aria-current=page]:after{transform:scaleX(1)}
+body header .get.pill,body #guide button.pill,body #cue button.pill{background:#ff762f;color:#111;border-radius:9px;font-family:'Mona Sans',sans-serif;font-weight:750;letter-spacing:-.035em;transition:background .35s,transform .45s}
+body header .get.pill:hover,body #guide button.pill:hover,body #cue button.pill:hover{background:#ff995a;transform:translateY(-2px)}
+
+@media(max-width:600px){
+ html nav.menu,html.open nav.menu,body header nav#nav,body header nav#nav.open{
+  display:flex;position:fixed;inset:0;width:100%;height:100dvh;padding:0;overflow:hidden;
+  clip-path:none;transform:translateY(-100%);visibility:hidden;background:#101112;
+  transition:transform .43s cubic-bezier(.65,0,.35,1),visibility 0s .43s
+ }
+ html.open nav.menu,body header nav#nav.open{transform:none;visibility:visible;transition:transform .51s cubic-bezier(.18,.82,.16,1)}
+ html nav.menu>:not(.phone-links),body header nav#nav>:not(.phone-links){display:none}
+ nav .phone-links{display:flex;position:absolute;inset:0;align-items:center;justify-content:center;flex-direction:column;padding-bottom:8dvh;gap:1dvh;color:white;text-transform:uppercase}
+ nav .phone-links>a,body header #nav .phone-links>a{font:750 min(11.3vw,7.4dvh)/1.13 'Mona Sans',sans-serif;letter-spacing:-.065em;height:auto;min-height:0;text-decoration:none}
+ nav .phone-links>a[aria-current]{color:#ff762f;text-decoration:underline;text-underline-offset:.08em;text-decoration-thickness:.045em}
+ nav .phone-links>span{position:absolute;bottom:18dvh;font:700 10px 'Mona Sans',sans-serif;letter-spacing:.13em}
+ .phone-links>span:before{content:"";display:block;margin:0 auto 10px;width:28px;height:3px;background:#ff762f}
+ nav .phone-social{display:flex;gap:4vw;position:absolute;bottom:max(3dvh,env(safe-area-inset-bottom))}
+ nav .phone-social a,body header #nav .phone-social a{display:flex;align-items:center;min-height:44px;font:700 clamp(11px,3vw,14px) 'Mona Sans',sans-serif;letter-spacing:0}
+ .phone-social a:before{content:"";width:4px;height:4px;background:#ff762f;margin-right:6px}
+ html.open,html:has(header #nav.open){overflow:hidden}
+}
+
+@media(max-width:600px){
+ /* Leave a stable header and tab row above the ranking preview. */
+ body:has(#cs) .top{top:max(12px,env(safe-area-inset-top))}
+ body:has(#cs) .cs-nav{top:calc(max(12px,env(safe-area-inset-top)) + 48px);padding-inline:3vw;gap:0;justify-content:space-between}
+ body:has(#cs) .cs-nav a{font-size:clamp(11px,3.2vw,14px);padding:0 1.1vw}
+ body:has(#cs) .cs-rig{--h:min(58svh,134vw);top:calc(max(12px,env(safe-area-inset-top)) + 114px + var(--h)/2)}
+ body:has(#cs) .cs-words{display:none}
+ body:has(#cs) .cs-stage:after{height:26svh;pointer-events:none}
+ body #cs .cs-chapter:not([data-state=ready]){justify-content:flex-end;padding:0 5vw max(5svh,env(safe-area-inset-bottom));gap:10px}
+ body #cs .cs-chapter:not([data-state=ready]) h2{font:800 min(11vw,6svh)/.98 'Mona Sans',Arial,sans-serif;letter-spacing:-.055em;text-shadow:none}
+ body #cs .cs-chapter h2 span,body #cs .cs-chapter h2 em{transform:none}
+ body #cs .cs-chapter .cs-foot p{line-height:1.25;font-size:15px}
+ body:has(#cs) .site-foot .panel,body:has(.tut) .site-foot .panel{gap:16px 2vw;padding:26px 5vw 10px}
+ body:has(#cs) .site-foot .col,body:has(.tut) .site-foot .col{margin:0;padding:0}
+ @media(max-height:740px){
+  body:has(#cs) .cs-rig{--h:calc(100svh - 290px)}
+  body #cs .cs-chapter:not([data-state=ready]){padding-bottom:18px}
+ }
+}
+
+/* Shared first paint. The timeout also releases the screen if scripts fail. */
+html.db-loading::before,html.db-loading::after{
+ content:"";position:fixed;inset:0;z-index:2147483646;pointer-events:none;
+ background:#000 url(/mac-motion/loader-player.png) center/88px 88px no-repeat;
+ animation:db-loading-out .16s 4s forwards;
+}
+html.db-loading::before{filter:brightness(.28)}
+html.db-loading::after{
+ z-index:2147483647;
+ animation:db-fill .55s ease-out both,db-loading-out .16s 4s forwards;
+}
+html.db-ready.db-loading::before,html.db-ready.db-loading::after{
+ opacity:0;transition:opacity .15s ease-out;
+}
+@keyframes db-fill{
+ from{clip-path:inset(calc(50% + 35px) 0 0)}
+ to{clip-path:inset(calc(50% - 36px) 0 0)}
+}
+@keyframes db-loading-out{to{opacity:0;visibility:hidden}}
+@media(prefers-reduced-motion:reduce){
+ html.db-loading::after{animation:db-loading-out 0s 4s forwards}
+ html.db-ready.db-loading::before,html.db-ready.db-loading::after{transition:none}
+}
+
+/* The same screen transition covers all three navigation layouts. */
+body > .wipe{
+ position:fixed;z-index:2147483645;inset:-2% -30%;pointer-events:none;
+ transform:translateX(-130%) skewX(-14deg);display:grid;place-items:center;
+ background:linear-gradient(90deg,#ff9a5c,#ff702d 12% 88%,#c8440c)
+}
+body > .wipe img{width:min(38vw,300px);transform:skewX(14deg);filter:brightness(0)}

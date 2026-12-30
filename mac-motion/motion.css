@@ -1,0 +1,160 @@
+/* Scoped to the three pages using motion.js. Load after site styles. */
+#home .light{background:#101112}
+#home .light:after,.cs-stage .cs-lamp:after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 55% 32%,#fc65152b,transparent 57%),linear-gradient(#06070880,transparent 50%,#060708b8),var(--court-art,url(/kit/court-lines.svg) center/cover);pointer-events:none}
+.cs-stage .cs-lamp{background:#101112}
+#home .court{background:#080909;color:white}
+#home .court .word{display:block;opacity:1!important;width:min(82vw,105svh);top:44%;translate:-50% -50%;pointer-events:none}
+#home .word ~ .player{display:none}
+#home .word img:first-child{filter:brightness(0) invert(1)}
+#home .since,#home .next,#home .down{color:white}
+#home :is(.ink,.from,.type,.news,.mesh){display:none}
+#home .stage{background:#080909}
+@media(max-width:600px) and (orientation:portrait){
+ #home{--court-art:url(./court-portrait.svg) center/100% 100% no-repeat}
+}
+/* Rotate the same full court as the phone. Keep its sizing in sync with court-light.js. */
+@media(min-width:600.01px), (orientation:landscape){
+ #home{--court-art:none}
+ #home .court .light::before{
+  content:"";position:absolute;inset:48% auto auto 50%;width:96svh;height:118vw;
+  transform:translate(-50%,-50%) rotate(90deg);pointer-events:none;animation:none;
+  background:url(./court-portrait.svg) center/100% 100% no-repeat;
+ }
+}
+#home .ticker{background:#101112;border-top:1px solid #ffffff24;color:#ff782c}
+#home .ticker b{font-weight:inherit}
+#home .ticker b:nth-child(even){color:#ff5241}
+#home .ticker b::after{content:"";display:inline-block;width:.42em;height:.42em;border-radius:50%;vertical-align:.14em;margin:0 .9em;background:currentColor}
+#home .db-sign{position:absolute;top:77%;left:50%;translate:-50% -50%;rotate:-7deg;width:min(78vw,61svh);height:auto;pointer-events:none;overflow:visible;fill:none;stroke:white;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 2px 6px black)}
+.db-sign path{stroke-dasharray:1;stroke-dashoffset:1}
+.db-sign path:nth-child(n+10){stroke:#ff782c}
+@media(max-width:600px){
+ #home .db-sign{width:94vw;top:74%}
+}
+.db-preview{position:relative;display:block;pointer-events:auto}
+.db-preview svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:0;stroke:none}
+.gallery .tiles a:hover .db-preview img{scale:1}
+.gallery .tiles a .db-preview img{width:100%}
+.cs-strip .db-preview{flex:0 0 100%;width:100%;height:100%;pointer-events:none}
+.cs-strip.blur .db-preview img{filter:none}
+.cs-strip.blur .db-preview{filter:blur(4px) brightness(.86)}
+.cs-strip .db-preview svg{height:auto;aspect-ratio:285/620}
+.cs-stage .cs-phone .cs-demo{display:none}
+/* One finger moves the lens. Keep two-finger zoom and scrolling outside. */
+.cs-stage .cs-phone{touch-action:none;touch-action:pinch-zoom}
+.cs-stage .cs-phone .cs-soon{top:auto;bottom:6%;font:800 11px/1 'Mona Sans',sans-serif;background:black;color:white;padding:9px 13px}
+.cs-stage .cs-phone.peek .cs-soon{opacity:0}
+body #cs .cs-chapter:not([data-state=ready]) h2,body #cs .cs-hero h1{font-family:'Mona Sans',sans-serif;font-weight:850;letter-spacing:-.065em;line-height:.94;text-transform:uppercase;color:white}
+body #cs :is(.cs-chapter h2,.cs-hero h1) em{color:#ff7024;font:inherit}
+@media(min-width:901px) and (min-aspect-ratio:1/1){
+ body #cs .cs-chapter:not([data-state=ready]) h2{font-size:min(4.65vw,8svh);max-width:31vw;bottom:13svh}
+ body #cs .cs-chapter h2 em{display:block}
+ body #cs .cs-hero h1{font-size:min(15vw,24svh)}
+ body #cs .cs-hero .cs-foot{max-width:30vw}
+}
+@media(max-width:600px){
+ .gallery .tiles .db-preview{width:75%;margin:auto}
+}
+/* The doubled class is deliberate: these must outrank the light header rules in fixes.css. */
+html:has(.stats-page.stats-page){background:#090a0b;--ink:#090a0b;--w:white;--dim:#bbb;color-scheme:dark}
+body:has(.stats-page.stats-page):before{background:#080909}
+body:has(.stats-page.stats-page) .top .logo img{filter:none}
+body:has(.stats-page.stats-page) .top .logo span{color:white}
+body:has(.stats-page.stats-page) .top .burger{color:black;background:white}
+.stats-page.stats-page{color:white}
+.stats-page.stats-page:before{position:fixed;inset:0;z-index:-1;pointer-events:none}
+.stats-page.stats-page:before{content:'';background:radial-gradient(ellipse at 15% 18%,#ff671833,transparent 52%),url(/kit/court-lines.svg) center/cover,#070809}
+.stats-page.stats-page h1,.stats-page.stats-page h2 em{color:#ff782c}
+.stats-page.stats-page #totals li{background:#0e0f10db;color:white}
+.stats-page.stats-page #totals li p{color:#ff782c}
+.stats-page.stats-page [data-next-tournaments] li{background:#141516;color:white}
+.stats-page.stats-page [data-next-tournaments] time{color:#ff863f}
+@media(prefers-reduced-motion:reduce){
+ #home .db-sign{top:83%}
+}
+@media(max-width:900px),(max-aspect-ratio:1/1){
+ body #cs .cs-hero h1{font-size:min(20vw,15svh)}
+ body #cs .cs-hero h1 span{left:5vw;top:max(117px,15svh)}
+ body #cs .cs-hero h1 em{right:5vw;bottom:22svh}
+ body #cs .cs-hero .cs-foot{max-width:90vw}
+}
+@media(max-width:600px){
+ .cs-stage .cs-hint{top:calc(100% + 6px);padding:4px 10px}
+}
+.stats-page.stats-page #india-map{background:#202123}
+.stats-page.stats-page #india-map .state[fill="#d8d3c5"]{fill:#3a3b3e}
+.stats-page.stats-page #india-map .state{stroke:#111}
+
+/* Home motion only. Keep the menu's existing hover tilt and dialog transitions. */
+body:has(#home) header .open i{display:block}
+.follow .hand img{aspect-ratio:3/5;transition:none;will-change:transform}
+.posts .fan a{aspect-ratio:3/5}
+@media(prefers-reduced-motion:no-preference){
+ body:has(#home):not(:has(#menu[open])) header .open i{animation:db-menu-in .68s .2s var(--ease) backwards}
+ body:has(#home) header .open:is(:hover,:focus-visible) i{transform:rotate(-24deg)}
+ body:has(#home) header .open:active i{transform:rotate(-90deg);transition-duration:.13s}
+ #menu[open] .controls button svg{animation:db-menu-in .55s var(--ease)}
+ #home .word{animation:db-logo 3.6s ease-in-out -1.8s infinite alternate}
+ #home .court:is(.paused,.offscreen) .word,body:has(#menu[open]) #home .word{animation-play-state:paused}
+ .split .side.on{animation:db-lift 6s ease-in-out infinite alternate}
+ .posts .fan a{--angle:0deg;transition:transform .85s var(--ease),translate .42s var(--ease),scale .42s var(--ease)}
+ .posts .fan:is(.spread-out,:focus-within) a{--angle:7deg}
+}
+@keyframes db-menu-in{from{rotate:-105deg;scale:.45}70%{rotate:9deg;scale:1.07}to{rotate:0deg;scale:1}}
+@keyframes db-logo{
+ from{translate:-50% calc(-50% + 2px);scale:.996}
+ to{translate:-50% calc(-50% - 2px);scale:1.004}
+}
+/* Keep the highest point of the lift below the phone heading. */
+@media(max-width:600px){
+ .split .side.on{--lift-base:max(0px,100% - 35svh);translate:0 var(--lift-base)}
+}
+@keyframes db-lift{
+ from{translate:0 calc(var(--lift-base,0px) + 3px)}
+ to{translate:0 calc(var(--lift-base,0px) - 4px)}
+}
+
+/* Highlights. Reserve media space before the embed or its poster loads. */
+#highlights.highlights-grid{height:auto}
+.highlights-grid .pin{height:auto;position:relative;padding:clamp(76px,10svh,128px) 0;gap:clamp(28px,4vw,60px)}
+.highlights-grid :is(.progress,.count){display:none}
+.highlights-grid .rail{
+ display:grid;grid-template-columns:minmax(320px,.92fr) 1fr 1fr;align-items:start;
+ gap:clamp(20px,3vw,50px);width:min(90%,1300px);height:auto;margin:auto;
+ padding:0;overflow:visible;will-change:auto
+}
+#highlights.highlights-grid .rail article{
+ position:relative;inset:auto;width:100%;min-width:0;rotate:none;scroll-snap-align:none
+}
+.highlights-grid .rail article :is(img,.blank,.film,iframe){
+ display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:contain;border-radius:14px
+}
+.highlights-grid .rail article:is(:first-child,:nth-child(4)) :is(img,.film,iframe,video){width:100%;aspect-ratio:9/16;object-fit:contain}
+.highlights-grid .rail article iframe{border:0;max-width:100%}
+.highlights-grid .rail article .blank{display:grid;place-items:center;padding:1rem}
+.highlights-grid .rail article p{font-size:clamp(12px,1vw,15px);line-height:1.5;letter-spacing:.04em;margin:14px 0 0}
+.highlights-grid .rail article a:has(img){display:block}
+@media(max-width:960px){
+ .highlights-grid .rail{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:40px}
+ #highlights.highlights-grid .rail article:first-child{grid-column:1/-1;max-width:390px;justify-self:center}
+}
+@media(max-width:600px){
+ .highlights-grid .rail{grid-template-columns:100%;width:min(90%,390px)}
+ .highlights-grid .rail article .blank{aspect-ratio:2/1}
+}
+
+/* Bookend the photos with equal portrait players. Preserve source and tab order. */
+@media(min-width:1320px){
+ .highlights-grid.four-highlights .rail{
+  width:min(94%,1440px);gap:min(2vw,32px);
+  grid-template-columns:minmax(320px,1fr) .9fr .9fr minmax(320px,1fr)
+ }
+}
+@media(min-width:601px) and (max-width:1319px){
+ .highlights-grid.four-highlights .rail{grid-template-columns:repeat(2,minmax(0,1fr));max-width:850px;row-gap:42px}
+ #highlights.four-highlights .rail article:first-child{grid-column:auto;max-width:none}
+}
+
+@media(prefers-reduced-motion:no-preference){
+ #home{height:142svh}
+}

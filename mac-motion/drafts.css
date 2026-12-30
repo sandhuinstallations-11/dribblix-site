@@ -1,0 +1,55 @@
+/* Optional review styles. The original li, count-up, labels and a11y text stay in place. */
+.stats-page[data-draft] #totals{gap:0;align-items:center}
+.stats-page[data-draft] #totals li{position:relative;background:none;border-radius:0;min-height:0;padding:0}
+.stats-page[data-draft] #totals li p{font-weight:850;line-height:1;letter-spacing:-.065em;white-space:nowrap}
+.stats-page[data-draft] #totals li p span{font-weight:inherit}
+.stats-page[data-draft] #totals li>span{line-height:1.15;letter-spacing:-.015em}
+.stats-page[data-draft=orbit] #totals{grid-template-columns:repeat(6,1fr);gap:1vw}
+.stats-page[data-draft=orbit] #totals li{aspect-ratio:1;justify-items:center;text-align:center;align-content:center;isolation:isolate;background:radial-gradient(circle,#08090af5 20%,#08090a88 65%,transparent 66%)}
+.stats-page[data-draft=orbit] #totals li:first-child{grid-row:span 2}
+.stats-page[data-draft=orbit] #totals li:nth-child(n+10){grid-column:span 1}
+.stats-page[data-draft=orbit] #totals li svg{position:absolute;inset:0;width:100%;height:100%;fill:#ff7226;overflow:visible;animation:db-spin 12s linear infinite;animation-delay:calc(-1.7s * var(--i))}
+.stats-page[data-draft=orbit] #totals li svg circle:first-child{stroke:#ff782c;stroke-width:.8;stroke-dasharray:.69 .03 .085 .02 .03 .145;fill:none}
+.stats-page[data-draft=orbit] #totals li:nth-child(even) svg{animation-direction:reverse;opacity:.72}
+.stats-page[data-draft=orbit] #totals li p{color:white;font-size:min(3vw,38px)}
+.stats-page[data-draft=orbit] #totals li:first-child p{color:#ff782c;font-size:min(6.5vw,82px)}
+.stats-page[data-draft=orbit] #totals li>span{max-width:74%;font-size:min(1.16vw,15px)}
+.stats-page[data-draft=orbit] #totals li:first-child>span{font-size:min(2vw,26px)}
+.stats-page[data-draft=ticker] #totals{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:5vw}
+.stats-page[data-draft=ticker] #totals li{display:flex;align-items:center;justify-content:space-between;padding:1.2svh 0;border-top:1px solid #ffffff55;gap:.7em;overflow:hidden}
+.stats-page[data-draft=ticker] #totals li:not(:first-child) p{order:2;color:white;font-size:clamp(28px,3.6vw,52px)}
+.stats-page[data-draft=ticker] #totals li>span{font-size:clamp(14px,1.45vw,21px);font-weight:750}
+.stats-page[data-draft=ticker] #totals li:first-child{border:0;justify-content:center;align-items:center;flex-direction:column;gap:0;padding-bottom:3svh}
+.stats-page[data-draft=ticker] #totals li:first-child p{font-size:min(15vw,21svh);line-height:1;transform:skew(-9deg);padding:0 .14em}
+.stats-page[data-draft=ticker] #totals li:first-child>span{text-transform:uppercase;letter-spacing:.18em}
+.stats-page[data-draft=ticker] #totals li:after{content:'';position:absolute;top:0;left:0;width:100%;height:2px;background:linear-gradient(90deg,transparent,#ff7024);transform:translateX(-100%)}
+.stats-page[data-draft=ticker] #totals li:not(:first-child).on:after{animation:db-sweep 5s calc(var(--i)*.17s) infinite}
+.stats-page[data-draft=ticker] #totals li.on p{animation:db-roll .65s cubic-bezier(.18,.82,.16,1) both}
+.stats-page[data-draft=ticker] #totals li:first-child.on p{animation:db-hit .8s cubic-bezier(.18,.82,.16,1) both}
+@keyframes db-spin{to{rotate:360deg}}
+@keyframes db-sweep{25%,100%{transform:translateX(100%)}}
+@keyframes db-roll{from{translate:0 120%}}
+@keyframes db-hit{from{scale:1.8;opacity:0}}
+@media(min-width:761px){
+ .stats-page[data-draft=orbit] #totals{grid-template-columns:repeat(7,minmax(0,1fr))}
+ .stats-page[data-draft=orbit] #totals li{width:100%}
+}
+@media(max-width:760px){
+ .stats-page[data-draft=orbit] #totals{grid-template-columns:repeat(3,minmax(0,1fr));gap:1.5vw}
+ .stats-page[data-draft=orbit] #totals li:first-child{grid-column:1/-1;grid-row:auto;width:min(40vw,19svh);justify-self:center}
+ .stats-page[data-draft=orbit] #totals li{width:100%}
+ .stats-page[data-draft=orbit] #totals li:last-child{grid-column:2}
+ .stats-page[data-draft=orbit] #totals li p{font-size:6.4vw}
+ .stats-page[data-draft=orbit] #totals li:first-child p{font-size:min(9vw,4.6svh)}
+ .stats-page[data-draft=orbit] #totals li>span,.stats-page[data-draft=orbit] #totals li:first-child>span{font-size:clamp(11px,3vw,15px)}
+ .stats-page[data-draft=ticker] #totals{grid-template-columns:1fr}
+ .stats-page[data-draft=ticker] #totals li{padding:.92svh 0}
+ .stats-page[data-draft=ticker] #totals li:first-child{grid-column:1;padding-bottom:2.5svh}
+ .stats-page[data-draft=ticker] #totals li:first-child p{font-size:25vw}
+}
+@media(prefers-reduced-motion:reduce){
+ .stats-page[data-draft] #totals *,.stats-page[data-draft] #totals li:after{animation:none!important}
+}
+.stats-page[data-draft=orbit]{overflow:clip}
+.stats-page[data-draft=orbit] #totals li svg{clip-path:circle(50%);overflow:hidden}
+.stats-page[data-draft=ticker] #totals li p{letter-spacing:-.044em}

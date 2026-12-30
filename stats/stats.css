@@ -1,0 +1,25 @@
+/* Stats page only. Compact: every number fits one phone screen. */
+.on-dark:not(.open) .top .logo img{filter:none}
+.stats-page{display:grid;gap:14px;max-width:1200px;margin:auto;padding:calc(max(18px,env(safe-area-inset-top)) + 64px) 4vw 9svh}
+.stats-page h1,.stats-page h2{font:800 clamp(38px,6vw,84px)/.95 'Mona Sans',sans-serif;letter-spacing:-.06em;text-transform:uppercase;margin:0}
+.stats-page h1,.stats-page h2 em{color:#e8590c}
+.stats-page h2{font-size:clamp(30px,4.6vw,64px);margin:0 0 14px}
+.stats-page h2 em{font-style:normal}
+.stats-page section{margin-top:5svh}
+#totals{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+#totals li{display:grid;align-content:center;gap:3px;min-height:clamp(84px,11.2svh,150px);margin:0;padding:8px 14px;border-radius:16px;background:#fff;color:#151617}
+#totals li:first-child{grid-column:span 2}
+#totals li:nth-child(4n+1){background:#ff7024;color:#151617}
+#totals li:nth-child(6n+4){background:#ffd9bf}
+#totals li p,#totals li p[data-count]{margin:0;font:800 clamp(32px,4.6vw,68px)/1 'Mona Sans',sans-serif;letter-spacing:-.05em;font-variant-numeric:tabular-nums;color:#c74a05}
+#totals li:nth-child(4n+1) p{color:#151617}
+#totals li span{font-weight:650}
+#totals li>span{font-size:clamp(12px,1.3vw,17px);line-height:1.15}
+.stats-page .fine{margin:0;font-size:12px;text-align:center}
+.stats-page .pill{justify-self:center;margin-top:5svh;background:#ff7024;color:#101112;font-weight:750;display:inline-flex;align-items:center;min-height:48px}
+[data-next-tournaments]{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+[data-next-tournaments] li{display:grid;grid-template-columns:minmax(104px,auto) 1fr;gap:4px 16px;align-items:center;margin:0;padding:14px 16px;border-radius:16px;background:#fff}
+[data-next-tournaments] time{font-weight:800;color:#c74a05;letter-spacing:-.02em}
+[data-next-tournaments] b{display:block;line-height:1.2}
+[data-next-tournaments] small{font-size:13px}
+@media(max-width:600px){#totals{grid-template-columns:repeat(2,1fr)}}

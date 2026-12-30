@@ -1,0 +1,62 @@
+.top .logo{gap:1em;font-size:13px;font-weight:700;letter-spacing:-.025em}
+.top.away{translate:0;transform:none}
+.top .logo span{white-space:nowrap;color:#161616}
+.on-dark .top .logo span,.open .top .logo span{color:white}
+.menu{align-items:start;padding:10svh 0 4svh 4vw;overflow:hidden}
+.menu .mosaic{inset:0 0 0 53%}
+.menu .mosaic img{min-width:0}
+.menu .small{max-width:45vw;justify-content:start}
+.menu .big{font-size:min(6.6vw,10svh)}
+.menu .big:is(:hover,:focus-visible){text-decoration:underline;text-decoration-thickness:.04em;text-underline-offset:.07em}
+.ball,.site-foot .who{display:none}
+.footer-brand{position:absolute;top:41%;left:50%;translate:-50% -50%;width:45%}
+.get-title{display:flex;gap:3vw;align-items:center;font:800 12vw/.94 'Mona Sans',sans-serif;letter-spacing:-.065em;margin:0}
+.get-title img{width:61vw;filter:brightness(0)}
+.cs-brand{display:inline-block;width:min(62vw,650px);height:auto}
+.hint{display:inline-flex;align-items:center;justify-content:center;min-height:44px;position:relative;z-index:3;margin:-8px auto 18px;font-weight:750;background:#ff7024;color:#111;padding:0 22px;border-radius:10px}
+.activity section{padding:15svh 5vw;display:grid;align-content:center;justify-items:center;min-height:80svh;text-align:center}
+.activity h1,.activity h2{font:800 10vw/.96 'Mona Sans',sans-serif;letter-spacing:-.065em;text-transform:uppercase;margin:.17em 0}
+.activity h1{font-size:24vw}
+.activity h2 em{font:normal 1em/1 Gloock,serif;color:#c74a05}
+.activity article{min-height:54svh;display:grid;align-content:center;justify-items:center;border-bottom:1px solid #ffffff40;width:100%}
+.activity article h2{font-size:7.3vw}
+.activity article p{color:#ff975c;font-weight:650}
+.activity a{font-weight:750;display:inline-flex;align-items:center;min-height:48px}
+.activity .pill{background:#ff7024;color:#101112;margin-top:5svh}
+@media(prefers-reduced-motion:no-preference){
+ .hint{animation:invite 1.7s ease-in-out infinite alternate}
+ @keyframes invite{to{translate:0 5px}}
+ .activity article[data-rise]{transition:opacity .8s,transform 1s cubic-bezier(.2,.8,.2,1)}
+ .activity article[data-rise]:not(.in){transform:translateY(9vh);opacity:0}
+}
+@media(max-aspect-ratio:1/1){
+ .top .logo{flex-direction:column;justify-content:center;gap:3px;font-size:11px}
+ .menu{padding:37svh 0 2svh 5vw}
+ .menu .mosaic{inset:12svh 3vw auto;height:21svh}
+ .menu .mosaic img{height:21svh}
+ .menu .big{font-size:min(11.7vw,8svh)}
+ .menu .small{max-width:90vw;gap:0 16px}
+ .footer-brand{width:76%;top:23%}
+ .activity article h2{font-size:11vw}
+ .activity article{min-height:43svh}
+ .tut .fan{height:38svh}
+}
+#chapters{scroll-margin-top:max(82px,calc(env(safe-area-inset-top) + 60px))}
+.top.away~main .tools{top:calc(max(22px,env(safe-area-inset-top)) + 56px)}
+.top:has(~.cs-nav){pointer-events:none}
+.top:has(~.cs-nav)>*{pointer-events:auto}
+.top:has(~.cs-nav):before{display:none}
+.cs-nav{z-index:15;background:#101112df;border-radius:10px}
+.cs-nav a[aria-current]{color:white}
+@media(max-width:900px),(max-aspect-ratio:1/1){
+ .top.away~.cs-nav{translate:0 0}
+ .cs-nav{top:calc(max(2.6svh,env(safe-area-inset-top)) + 50px)}
+}
+@media(max-height:520px) and (min-aspect-ratio:13/10){
+ .top.away~.cs-nav{translate:-50% 0}
+}
+
+/* Keep the tutorial highlight outside the opaque video thumbnail. */
+#chapters button.card:is(:hover,:focus-visible){
+  box-shadow:0 0 0 2px var(--o),0 22px 40px -18px #ff702d66;
+}

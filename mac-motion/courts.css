@@ -1,0 +1,70 @@
+:root {
+  --midcourt:url(/mac-motion/markings.svg#centre);
+  --half-court:url(/mac-motion/markings.svg#half);
+  --three-point:url(/mac-motion/markings.svg#arc);
+  --full-court:url(/mac-motion/markings.svg#full);
+}
+@media (prefers-reduced-motion:reduce) {
+  :root {
+    --midcourt:url(/mac-motion/markings.svg#still-centre);
+    --half-court:url(/mac-motion/markings.svg#still-half);
+    --three-point:url(/mac-motion/markings.svg#still-arc);
+    --full-court:url(/mac-motion/markings.svg#still-full);
+  }
+}
+/* Keep the canvas-lit opening court. All other markings are paint only. */
+body:has(main) { --lines:var(--three-point) center/100% 100% no-repeat }
+body:has(main)::before { background-image:none }
+body #play { --marking:var(--midcourt); animation:none }
+body #tournaments { --marking:var(--half-court) }
+body #highlights .pin { --marking:var(--three-point) }
+body #court .choice { --marking:var(--full-court) }
+body #on { --marking:var(--midcourt) }
+body main .gallery { --marking:var(--half-court) }
+body main .tutorials { --marking:var(--three-point) }
+body main .follow { --marking:var(--full-court) }
+body main .posts { --marking:var(--midcourt) }
+body #download .end { --marking:var(--half-court) }
+body #download .panel { --marking:var(--full-court) }
+
+main > .hero { --marking:var(--midcourt) }
+main:has(details) > .hero,main:has(.doc) > .hero { --marking:var(--half-court) }
+main:has(.steps-wrap) > .hero,main > .tut { --marking:var(--three-point) }
+main .rows { --marking:var(--three-point) }
+main:has(details) .rows,main #chapters { --marking:var(--midcourt) }
+main .steps-wrap { --marking:var(--half-court) }
+.doc section:nth-of-type(4n+1) { --marking:var(--three-point) }
+.doc section:nth-of-type(4n+2) { --marking:var(--full-court) }
+.doc section:nth-of-type(4n+3) { --marking:var(--midcourt) }
+.doc section:nth-of-type(4n) { --marking:var(--half-court) }
+
+body main.stats-page.stats-page::before {
+  background:radial-gradient(ellipse at 15% 18%,#ff67182b,transparent 52%),#070809;
+}
+.stats-page #totals { --marking:var(--full-court) }
+.stats-page #india-map { --marking:var(--half-court) }
+.stats-page section[aria-labelledby=up] { --marking:var(--three-point) }
+
+body #stage { --marking:var(--half-court) }
+body:is([data-at="1"],[data-at="5"],[data-at="9"]) #stage { --marking:var(--three-point) }
+body:is([data-at="2"],[data-at="6"]) #stage { --marking:var(--full-court) }
+body:is([data-at="3"],[data-at="7"]) #stage { --marking:var(--midcourt) }
+
+/* Reuse the tour's existing active chapter, including its start/end states. */
+.cs-stage { --marking:var(--three-point); --court-art:var(--marking) center/100% 100% no-repeat }
+body:has(.cs-nav a:nth-child(4n+1)[aria-current]) .cs-stage { --marking:var(--full-court) }
+body:has(.cs-nav a:nth-child(4n+2)[aria-current]) .cs-stage { --marking:var(--midcourt) }
+body:has(.cs-nav a:nth-child(4n+3)[aria-current]) .cs-stage,
+body:has(.cs-nav.gone) .cs-stage { --marking:var(--half-court) }
+
+body :is(#play,#tournaments,#highlights .pin,#court .choice,#on,.gallery,.tutorials,.follow,.posts,
+  #download .end,#download .panel,main > .hero,main > .tut,main .rows,main .steps-wrap,#chapters,
+  .doc section,.stats-page #totals,.stats-page section[aria-labelledby=up],.stats-page.stats-page #india-map,main#stage) {
+  background-image:var(--marking);
+  background-position:center;
+  background-size:100% 100%;
+  background-repeat:no-repeat;
+}
+@media (min-width:901px) and (orientation:landscape) {
+  body main #play { background-image:var(--midcourt),radial-gradient(ellipse at center,#432213,transparent 68%) }
+}

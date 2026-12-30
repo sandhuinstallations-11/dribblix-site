@@ -1,0 +1,131 @@
+/* Same tokens as the site's style.css. Classes are all .cs-*, so it can sit beside it. */
+@font-face{font-family:Anton;src:url(screens/anton.ttf);font-display:swap}
+/* kit.css gives the tokens, header, menu, cursor, pills, badges and footer. */
+.cs-nav{position:fixed;z-index:10;top:max(22px,env(safe-area-inset-top));left:50%;translate:-50% 0;max-width:100%}
+.cs-nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.cs-nav a{display:flex;align-items:center;min-height:44px;padding:0 14px;font-size:14px;font-weight:600;color:#c9d0d8;border-bottom:2px solid transparent;transition:color .25s,border-color .25s;white-space:nowrap}
+.cs-nav a[aria-current]{color:var(--w);border-color:var(--o)}
+/* stage */
+.cs-stage{position:fixed;inset:0 0 auto;height:100svh;overflow:hidden;--p:0;--shot:0;--hero:1;--end:0;}
+.cs-lamp{position:absolute;inset:-10%;background:radial-gradient(46vmax 40vmax at 50% 48%,#8a3a1299,#4a1f0d4d 45%,transparent 72%),radial-gradient(60vmax 48vmax at 50% 26%,#2b4258,#14212f 45%,transparent 74%);transform:translate(calc(var(--mx)*4%),calc(var(--my)*4%))}
+.cs-words b{position:absolute;left:0;right:0;top:40%;text-align:center;font:400 min(23vw,40svh)/1 Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:-.01em;white-space:nowrap;
+  color:#faf8ee14;-webkit-text-stroke:1.5px #faf8ee38;transform:translate(calc((var(--o-i) - var(--p))*100vw + var(--mx)*-36px),calc(-50% + var(--my)*-20px)) skew(-6deg)}
+.cs-words b:nth-child(1){--o-i:1}.cs-words b:nth-child(2){--o-i:2}.cs-words b:nth-child(3){--o-i:3}.cs-words b:nth-child(4){--o-i:4}.cs-words b:nth-child(5){--o-i:5}
+
+.cs-rig{position:absolute;left:50%;top:54%;--h:min(70svh,740px,88vw);height:var(--h);width:calc(var(--h)*.46);perspective:1400px;
+  transform:translate(-50%,-50%) translateY(calc(var(--hero)*7svh - var(--end)*30svh)) scale(calc(1 - var(--hero)*.06 - var(--end)*.45));opacity:calc(1 - var(--end)*.85)}
+.cs-phone,.cs-side{position:absolute;inset:0;overflow:hidden;border-radius:13% / 6%;background:#0a0f17;box-shadow:0 0 0 1px #ffffff55,0 0 0 8px #11151c,0 0 0 9px #ffffff30,0 50px 90px #000d}
+.cs-phone{z-index:1;touch-action:pan-y;cursor:crosshair;--lx:50%;--ly:50%;--r:0px;transform:rotateY(calc(var(--mx)*22deg)) rotateX(calc(var(--my)*-14deg))}
+.cs-phone:after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(112deg,transparent 40%,#ffffff24 49%,transparent 58%);background-size:260% 100%;background-position:calc(50% - var(--mx)*90%) 0}
+.cs-side{opacity:calc(var(--hero)*.6)}
+.cs-side.left{transform:translateX(calc(var(--hero)*-64%)) rotate(calc(var(--hero)*-11deg)) scale(.9)}
+.cs-side.right{transform:translateX(calc(var(--hero)*64%)) rotate(calc(var(--hero)*11deg)) scale(.9)}
+.cs-side img{width:100%;height:100%;object-fit:cover;object-position:top;filter:blur(4px)}
+.cs-strip{position:absolute;inset:0;display:flex;transform:translateX(calc(var(--shot)*-100%));pointer-events:none}
+.cs-strip img{flex:0 0 100%;width:100%;height:100%;object-fit:cover;object-position:top}
+.cs-strip.blur img{filter:blur(3px) brightness(.82)}
+/* the sharp copy is clipped to the lens; the clip moves against the slide so it stays put in the phone */
+.cs-strip.sharp{clip-path:circle(var(--r) at calc(var(--shot)*100% + var(--lx)) var(--ly))}
+.cs-phone.peek{--r:clamp(56px,7vw,92px)}
+.cs-lens{position:absolute;left:var(--lx);top:var(--ly);width:calc(var(--r)*2);height:calc(var(--r)*2);translate:-50% -50%;border-radius:50%;border:1.5px solid #ffb27d;box-shadow:0 0 24px #ff702d66;opacity:0;pointer-events:none}
+.peek .cs-lens{opacity:1}
+.cs-demo,.cs-soon{position:absolute;left:50%;translate:-50% 0;white-space:nowrap;pointer-events:none;border-radius:40px;background:#0b0f17d9;text-transform:uppercase}
+.cs-demo{top:2.2%;z-index:2;padding:5px 12px;font-size:10px;font-weight:700;letter-spacing:.12em;color:#ffd2b5;box-shadow:inset 0 0 0 1px #ffffff40}
+.cs-soon{top:44%;padding:13px 22px;font:400 clamp(18px,2.2svh,23px)/1 Anton,Impact,sans-serif;letter-spacing:.06em;box-shadow:inset 0 0 0 1px #ff702daa,0 0 44px #ff702d55;transition:opacity .2s}
+.peek .cs-soon{opacity:0}
+.cs-hint{position:absolute;left:100%;top:44%;width:150px;margin:0 0 0 28px;font-size:13px;font-weight:700;color:#ffd2b5;opacity:calc(1 - var(--hero) - var(--end));pointer-events:none}
+.cs-hint:before{content:'';display:block;width:22px;height:22px;margin-bottom:10px;border-radius:50%;border:2px solid var(--o)}
+@media (prefers-reduced-motion:no-preference){.cs-hint:before{animation:tug 2s var(--out) infinite}@keyframes tug{0%{box-shadow:0 0 0 0 #ff702daa}75%,100%{box-shadow:0 0 0 14px #ff702d00}}}
+.peeked .cs-hint{visibility:hidden}
+.cs-stage.live .cs-rig{visibility:hidden}
+
+/* page over the stage */
+#cs{position:relative;z-index:2;pointer-events:none}
+#cs a,#cs ul{pointer-events:auto}
+#cs section{position:relative;min-height:100svh}
+#cs h1,#cs h2{margin:0;font:400 min(8.4vw,13svh)/1.02 Anton,Impact,sans-serif;text-transform:uppercase;text-shadow:0 4px 30px #000c}
+#cs h1 span,#cs h1 em,#cs h2 span,#cs h2 em{display:block;font-style:normal;transform:skew(-6deg)}
+#cs em{color:var(--o)}
+#cs p{margin:0;max-width:19em;font-size:clamp(16px,1.3vw,20px);color:#eceee9;text-shadow:0 1px 4px #000,0 0 18px #000;text-wrap:balance}
+
+#cs .cs-hero h1{position:absolute;inset:0;font-size:min(21vw,34svh);line-height:1}
+.cs-hero h1 span{position:absolute;left:var(--x);top:17svh}
+.cs-hero h1 em{position:absolute;right:var(--x);bottom:21svh}
+.cs-hero .cs-foot{position:absolute;left:var(--x);bottom:6svh;display:grid;gap:18px}
+.cs-chapter h2{position:absolute;left:var(--x);bottom:9svh}
+.cs-chapter .cs-foot{position:absolute;right:var(--x);bottom:9svh;width:min(25vw,340px);display:grid;justify-items:start;gap:18px}
+.cs-state:empty{display:none}
+.cs-state ul{list-style:none;margin:0;padding:0;max-height:40svh;overflow:auto;width:100%}
+.cs-state li{display:grid;grid-template-columns:1fr auto;gap:0 16px;padding:10px 0;border-bottom:1px solid #ffffff22}
+.cs-state strong{grid-area:1/2/3;align-self:center;color:var(--o)}
+
+.cs-end{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;text-align:center;padding:120px var(--x) 90px}
+#cs .cs-end h2{font-size:min(17vw,25svh);line-height:1}
+.cs-follow a{display:inline-flex;align-items:center;min-height:44px;margin-left:10px;font-weight:700;text-decoration:underline}
+.foot a,.foot span{pointer-events:auto}
+body:has(.cs-phone.peek) .ball{opacity:0!important}
+.cs-soon{opacity:calc(1 - var(--hero))}
+#cs .pill{height:52px}
+@media (max-width:900px),(max-aspect-ratio:1/1){
+  :root{--x:20px}
+  .cs-nav{top:calc(max(16px,env(safe-area-inset-top)) + 50px);left:0;right:0;translate:0 0;gap:0;justify-content:space-between;padding:0 11px;transition:translate .5s var(--out)}
+  .top.away~.cs-nav{translate:0 -54px}
+  .cs-nav a{padding:0 9px;font-size:13px}
+  .cs-rig{--h:min(52svh,128vw);top:calc(134px + var(--h)/2);transform:translate(-50%,-50%) translateY(calc(var(--hero)*1svh - var(--end)*24svh)) scale(calc(1 - var(--hero)*.14 - var(--end)*.45))}
+  .cs-words b{top:30%;font-size:31vw}
+  .cs-stage:after{content:'';position:absolute;inset:auto 0 0;height:44%;background:linear-gradient(transparent,#070b11d9 42%,#070b11);opacity:calc(1 - var(--hero));pointer-events:none}
+  .cs-hint{left:-40px;right:-40px;top:calc(100% + 12px);width:auto;margin:0;text-align:center;z-index:2;text-shadow:0 1px 4px #000,0 0 12px #000}
+  .cs-hint:before{display:none}
+  .cs-side.left{transform:translateX(calc(var(--hero)*-44%)) rotate(calc(var(--hero)*-10deg)) scale(.88)}
+  .cs-side.right{transform:translateX(calc(var(--hero)*44%)) rotate(calc(var(--hero)*10deg)) scale(.88)}
+  #cs .cs-hero h1{font-size:min(29vw,18svh)}
+  .cs-hero h1 span{top:max(128px,17svh)}
+  .cs-hero h1 em{bottom:calc(178px + 4svh)}
+  .cs-hero .cs-foot{right:var(--x);bottom:max(20px,3svh);gap:14px}
+  #cs .cs-chapter h2{bottom:calc(132px + env(safe-area-inset-bottom));font-size:min(13.6vw,8svh)}
+  .cs-chapter .cs-foot{left:var(--x);width:auto;bottom:calc(18px + env(safe-area-inset-bottom));gap:12px}
+  #cs .cs-chapter p{font-size:15px}
+  #cs .cs-chapter .pill{height:48px;justify-self:stretch}
+  #cs .cs-end h2{font-size:min(27vw,17svh)}
+}
+.badges a{justify-content:center}
+.cs-end .badges{justify-content:center}
+@media (max-width:900px),(max-aspect-ratio:1/1){.badges a{flex:1;padding:0 .5em}.cs-end .badges{width:100%;max-width:420px}}
+/* phone on its side: headline left, phone right, no overlap */
+@media (max-height:520px) and (min-aspect-ratio:13/10){
+  .cs-nav{top:max(22px,env(safe-area-inset-top));left:50%;right:auto;translate:-50% 0;padding:0}
+  .top.away~.cs-nav{translate:-50% 0}
+  .cs-rig{left:72%;--h:72svh;top:58%}
+  .cs-words b{left:44%}
+  .cs-hint{display:none}
+  .cs-stage:after{display:none}
+  #cs .cs-hero h1{font-size:30svh}
+  .cs-hero h1 span{top:64px}.cs-hero h1 em{right:auto;left:var(--x);top:calc(64px + 30svh);bottom:auto}
+  .cs-hero .cs-foot{bottom:10px}.cs-hero .cs-foot p{display:none}
+  #cs .cs-chapter h2{bottom:auto;top:84px;font-size:13svh}
+  .cs-chapter .cs-foot{right:auto;bottom:16px;width:min(46vw,340px)}
+  #cs .cs-chapter .pill{justify-self:start;height:44px}
+}
+@media (max-width:360px){
+  .cs-nav a{padding:0 5px;font-size:12px}
+}
+
+/* the kit header spans the page; only its controls should catch clicks */
+.top{pointer-events:none}.top>*{pointer-events:auto}
+
+/* only the current chapter's giant word shows */
+.cs-words b{opacity:max(0,1 - max(var(--o-i) - var(--p),var(--p) - var(--o-i))*1.5)}
+.cs-follow{max-width:none!important}
+@media (max-width:900px),(max-aspect-ratio:1/1){
+  .cs-rig{opacity:calc(1 - var(--end))}
+  .cs-hint{left:50%;right:auto;top:9%;translate:-50% 0;white-space:nowrap;padding:5px 12px;border-radius:30px;background:#0b0f17d9;font-size:12px}
+}
+.cs-rig{opacity:calc(1 - var(--end))}
+.cs-nav.gone{visibility:hidden}
+
+/* live data: headline, list and button stack in normal flow, the preview copy goes */
+#cs .cs-chapter[data-state=ready]{display:flex;flex-direction:column;justify-content:center;gap:24px;padding:140px var(--x) 40px}
+#cs .cs-chapter[data-state=ready] h2,#cs .cs-chapter[data-state=ready] .cs-foot{position:static;width:100%;max-width:640px}
+#cs .cs-chapter[data-state=ready] .cs-foot>p{display:none}
+#cs .cs-chapter[data-state=ready] .pill{justify-self:start}
+.cs-state{justify-self:stretch}
